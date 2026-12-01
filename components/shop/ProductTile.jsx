@@ -25,7 +25,7 @@ export default function ProductTile({ product: p, copy, categoryLabel, descripti
     <article className="flex flex-col gap-3 rounded-2xl bg-surface p-3 shadow-hard ring-1 ring-line">
       <div className="relative overflow-hidden rounded-xl bg-gold-tint">
         {playing && p.video ? (
-          <video src={p.video} poster={p.image} controls autoPlay playsInline className="aspect-[3/4] w-full bg-night object-cover" aria-label={title} />
+          <video src={p.video} poster={p.image} controls autoPlay playsInline loop={p.video.startsWith("/shop/videos/")} className="aspect-[3/4] w-full bg-night object-cover" aria-label={title} />
         ) : (
           <button type="button" onClick={() => setViewing(true)} aria-label={fill(copy.gallery.view, { name: title })} className="focus-ring block w-full cursor-zoom-in">
             <Image
@@ -39,7 +39,7 @@ export default function ProductTile({ product: p, copy, categoryLabel, descripti
             />
           </button>
         )}
-        <span className="pointer-events-none absolute start-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#16233B]">{categoryLabel}</span>
+        {!playing && <span className="pointer-events-none absolute start-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#16233B]">{categoryLabel}</span>}
         {photos.length > 1 && !playing && (
           <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 start-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#16233B]/85 px-2.5 py-1.5 text-xs font-semibold text-white">
             <Icon name="photos" size={14} />
@@ -50,10 +50,10 @@ export default function ProductTile({ product: p, copy, categoryLabel, descripti
           <button
             type="button"
             onClick={() => setPlaying((v) => !v)}
-            className="focus-ring absolute bottom-2.5 end-2.5 inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#16233B]/85 px-3 text-xs font-semibold text-white"
+            className={`focus-ring absolute end-2.5 inline-flex min-h-[36px] min-w-[36px] items-center justify-center gap-1.5 rounded-full bg-[#16233B]/85 px-3 text-xs font-semibold text-white ${playing ? "top-2.5" : "bottom-2.5"}`}
           >
             <Icon name={playing ? "close" : "play"} size={14} />
-            {playing ? copy.closeVideo : copy.video}
+            <span className="sr-only sm:not-sr-only">{playing ? copy.closeVideo : copy.video}</span>
           </button>
         )}
       </div>

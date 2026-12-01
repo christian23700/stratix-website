@@ -25,8 +25,11 @@ export default function ShopPage({ params }) {
     <>
       <JsonLd data={[breadcrumbJsonLd(locale, dict.nav.shop, "/catalogue"), catalogueJsonLd(locale)]} />
       <section className="hero-wash">
-        <div className="container-x pb-8 pt-32 sm:pt-36">
+        <div className="container-x pb-2 pt-24 sm:pb-8 sm:pt-36">
+          {/* Phones: no lead, the articles come first */}
+          <div className="[&_p]:hidden sm:[&_p]:block">
           <SectionHeader as="h1" align="start" badge={s.hero.badge} title={s.hero.title} lead={s.hero.lead} />
+          </div>
         </div>
       </section>
 
