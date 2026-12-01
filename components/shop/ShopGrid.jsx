@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { categories, products } from "@/lib/shop";
+import { categories, nameIn, products } from "@/lib/shop";
 import { fill } from "@/lib/whatsapp";
 import ProductTile from "./ProductTile";
 import CustomItemDialog from "./CustomItemDialog";
@@ -35,9 +35,9 @@ export default function ShopGrid({ copy, perfumeCopy, locale }) {
     return products.filter(
       (p) =>
         (category === "all" || p.category === category) &&
-        (!q || [p.name, p.ref, p.brand, p.description].filter(Boolean).join(" ").toLowerCase().includes(q))
+        (!q || [p.name, nameIn(p, locale), p.ref, p.brand, p.description].filter(Boolean).join(" ").toLowerCase().includes(q))
     );
-  }, [category, query]);
+  }, [category, query, locale]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -85,7 +85,7 @@ export default function ShopGrid({ copy, perfumeCopy, locale }) {
           <CustomItemDialog copy={copy.custom} />
         </div>
         {shown.slice(0, limit).map((p, i) => (
-          <ProductTile key={p.id} product={p} copy={copy} categoryLabel={copy.categories[p.category]} description={describe(p)} priority={i < 3} />
+          <ProductTile key={p.id} product={p} copy={copy} categoryLabel={copy.categories[p.category]} description={describe(p)} locale={locale} priority={i < 3} />
         ))}
       </div>
 

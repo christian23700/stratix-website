@@ -2,20 +2,20 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { sizedCategories, sizes } from "@/lib/shop";
+import { nameIn, sizedCategories, sizes } from "@/lib/shop";
 import { fill } from "@/lib/whatsapp";
 import { useList } from "./ListProvider";
 import { QtyStepper } from "./ListPanel";
 import Icon from "@/components/ui/Icon";
 
 /** One product of the shop: photo (or video), name, size choice for abayas, add / quantity. */
-export default function ProductTile({ product: p, copy, categoryLabel, description, priority = false }) {
+export default function ProductTile({ product: p, copy, categoryLabel, description, locale, priority = false }) {
   const list = useList();
   const sized = sizedCategories.includes(p.category);
   const [size, setSize] = useState(sized ? "M" : "");
   const [playing, setPlaying] = useState(false);
   const qty = list.ready ? list.qtyOf(p.id, size) : 0;
-  const title = p.ref || p.name;
+  const title = p.ref || nameIn(p, locale);
   const key = size ? `${p.id}:${size}` : p.id;
 
   return (
