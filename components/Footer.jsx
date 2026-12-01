@@ -14,6 +14,9 @@ export default function Footer({ locale, dict }) {
       links: [
         { href: l("/catalogue?category=perfume"), label: f.links.perfumes },
         { href: l("/catalogue?category=abaya"), label: f.links.abayas },
+        { href: l("/catalogue?category=deodorant"), label: f.links.care },
+        { href: l("/catalogue?category=computer"), label: f.links.computers },
+        { href: l("/catalogue?category=moto"), label: f.links.motos },
         { href: l("/resellers"), label: f.links.resellers },
         { href: l("/list"), label: f.links.list }
       ]

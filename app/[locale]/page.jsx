@@ -19,7 +19,11 @@ const universeImage = {
   perfumes: { src: "/shop/perfumes/now-rouge.jpg", w: 675, h: 900, href: "/catalogue?category=perfume" },
   abayas: { src: "/shop/abayas/a-01.jpg", w: 792, h: 1400, href: "/catalogue?category=abaya" },
   wholesale: { src: "/shop/dubai/wholesale-cartons.jpg", w: 669, h: 1200, href: "/resellers" },
-  travel: { src: "/shop/dubai/abu-dhabi-aquarium.jpg", w: 801, h: 1068, href: "/mobility" }
+  travel: { src: "/shop/dubai/abu-dhabi-aquarium.jpg", w: 801, h: 1068, href: "/mobility" },
+  care: { src: "/shop/deodorants/fa-pink-passion.jpg", w: 675, h: 900, href: "/catalogue?category=deodorant" },
+  kids: { src: "/shop/kids/abaya-enfant-verte.jpg", w: 464, h: 618, href: "/catalogue?category=kids" },
+  computers: { src: "/shop/computers/mini-pc-dell.jpg", w: 464, h: 618, href: "/catalogue?category=computer" },
+  motos: { src: "/shop/motos/panigale-899.jpg", w: 675, h: 900, href: "/catalogue?category=moto" }
 };
 const tripImage = {
   dubai: { src: "/shop/dubai/burj-khalifa.jpg", w: 720, h: 960 },
@@ -137,7 +141,7 @@ export default function HomePage({ params }) {
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-6">
             {featuredPerfumes.map((id) => {
               const p = productById[id];
-              return <ProductTile key={id} product={p} copy={dict.shop} categoryLabel={dict.shop.categories[p.category]} description={describe(p)} />;
+              return <ProductTile key={id} product={p} copy={dict.shop} categoryLabel={dict.shop.categories[p.category]} description={describe(p)} locale={locale} />;
             })}
           </div>
         </div>

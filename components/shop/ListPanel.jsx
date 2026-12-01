@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { productById } from "@/lib/shop";
+import { nameIn, productById } from "@/lib/shop";
 import { fill, listMessage, whatsappLink } from "@/lib/whatsapp";
 import { useList } from "./ListProvider";
 import Icon from "@/components/ui/Icon";
@@ -52,7 +52,7 @@ export default function ListPanel({ copy, shopCopy, locale, sticky = false }) {
         <ul className="divide-y divide-line">
           {list.lines.map((line) => {
             const p = line.custom ? null : productById[line.productId];
-            const name = line.custom ? line.name : p.ref || p.name;
+            const name = line.custom ? line.name : p.ref || nameIn(p, locale);
             const sub = line.custom
               ? [line.brand, line.size, line.note].filter(Boolean).join(" · ")
               : [p.ref ? p.description : p.brand, line.size && `${shopCopy.size} ${line.size}`].filter(Boolean).join(" · ");
