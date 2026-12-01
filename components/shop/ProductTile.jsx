@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { nameIn, sizedCategories, sizes } from "@/lib/shop";
+import { nameIn, photosOf, sizedCategories, sizes } from "@/lib/shop";
 import { fill } from "@/lib/whatsapp";
 import { useList } from "./ListProvider";
 import { QtyStepper } from "./ListPanel";
+import PhotoGallery from "./PhotoGallery";
 import Icon from "@/components/ui/Icon";
 
 /** One product of the shop: photo (or video), name, size choice for abayas, add / quantity. */
@@ -14,6 +15,8 @@ export default function ProductTile({ product: p, copy, categoryLabel, descripti
   const sized = sizedCategories.includes(p.category);
   const [size, setSize] = useState(sized ? "M" : "");
   const [playing, setPlaying] = useState(false);
+  const [viewing, setViewing] = useState(false);
+  const photos = photosOf(p);
   const qty = list.ready ? list.qtyOf(p.id, size) : 0;
   const title = p.ref || nameIn(p, locale);
   const key = size ? `${p.id}:${size}` : p.id;
@@ -24,17 +27,25 @@ export default function ProductTile({ product: p, copy, categoryLabel, descripti
         {playing && p.video ? (
           <video src={p.video} poster={p.image} controls autoPlay playsInline className="aspect-[3/4] w-full bg-night object-cover" aria-label={title} />
         ) : (
-          <Image
-            src={p.image}
-            alt={[title, description].filter(Boolean).join(" · ")}
-            width={p.width}
-            height={p.height}
-            priority={priority}
-            sizes="(min-width: 1280px) 260px, (min-width: 640px) 33vw, 50vw"
-            className="aspect-[3/4] w-full object-cover object-top"
-          />
+          <button type="button" onClick={() => setViewing(true)} aria-label={fill(copy.gallery.view, { name: title })} className="focus-ring block w-full cursor-zoom-in">
+            <Image
+              src={p.image}
+              alt={[title, description].filter(Boolean).join(" · ")}
+              width={p.width}
+              height={p.height}
+              priority={priority}
+              sizes="(min-width: 1280px) 260px, (min-width: 640px) 33vw, 50vw"
+              className="aspect-[3/4] w-full object-cover object-top"
+            />
+          </button>
         )}
-        <span className="absolute start-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#16233B]">{categoryLabel}</span>
+        <span className="pointer-events-none absolute start-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#16233B]">{categoryLabel}</span>
+        {photos.length > 1 && !playing && (
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 start-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#16233B]/85 px-2.5 py-1.5 text-xs font-semibold text-white">
+            <Icon name="photos" size={14} />
+            {photos.length}
+          </span>
+        )}
         {p.video && (
           <button
             type="button"
@@ -88,6 +99,7 @@ export default function ProductTile({ product: p, copy, categoryLabel, descripti
           {copy.add}
         </button>
       )}
+      {viewing && <PhotoGallery photos={photos} title={title} copy={copy.gallery} onClose={() => setViewing(false)} />}
     </article>
   );
 }
