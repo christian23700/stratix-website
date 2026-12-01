@@ -26,6 +26,7 @@ const paths = {
   plus: "M12 5v14M5 12h14",
   minus: "M5 12h14",
   list: "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
+  photos: "M4 8h12v12H4zM8 8V4h12v12h-4",
   play: "M8 5.5v13l10.5-6.5L8 5.5z",
   whatsapp: "M20 12a8 8 0 01-11.8 7L4 20l1.1-4.1A8 8 0 1120 12z"
 };
